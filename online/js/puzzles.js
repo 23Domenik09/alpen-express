@@ -174,6 +174,10 @@
     const m = AE.$('#pz-msg');
     m.className = 'pz-msg';
     m.textContent = (msg || 'Das stimmt leider noch nicht.') + ` Wert jetzt: ${v} Punkte.`;
+    // Kleine Bildschirme: so weit rollen, dass die Meldung sichtbar ist
+    const body = AE.$('#puzzle .pz-body');
+    const under = m.getBoundingClientRect().bottom - (body.getBoundingClientRect().bottom - body.clientTop - 4);
+    if (under > 0) body.scrollTop += Math.ceil(under);
   }
 
   function solve() {
