@@ -1,6 +1,6 @@
 /* Spielen ohne Internet. Diese Datei wird automatisch erstellt (werkzeuge/app-dateien.ps1), nicht von Hand ändern.
    Beim ersten Besuch werden alle Spieldateien auf dem Gerät gespeichert. Nach einem Update werden nur geänderte Dateien neu geholt. */
-const STAND = '202612260310';
+const STAND = '202612261430';
 const CACHE = 'alpen-express-dateien';
 const DATEIEN = {
   'assets/bilder/spiel/figuren/fremder.png': '4bf471b86c',
@@ -77,9 +77,9 @@ const DATEIEN = {
   'icon-192.png': '9a51d3a271',
   'icon-32.png': '65722a904f',
   'icon-512.png': 'f390ab6733',
-  'index.html': '0051d71e7f',
+  'index.html': '4f5a562f2e',
   'js/laden.js': '18206b02d2',
-  'js/spiel.js': '5b5065dd99',
+  'js/spiel.js': 'd1f7e75ee3',
   'manifest.webmanifest': '7f63a6829e'
 };
 const BASIS = new URL('./', self.location).href;
