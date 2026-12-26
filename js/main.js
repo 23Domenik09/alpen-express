@@ -69,7 +69,19 @@
     updateMenu();
   };
 
+  /* Hinweis im Menü auf Teil 2 (mit Bonus, wenn dieser Fall gelöst ist) */
+  function teil2Hinweis() {
+    const box = AE.$('#m-teil2');
+    if (!box) return;
+    const fertig = !!(AE.state && AE.state.gameFinished) || (function () { try { const s = JSON.parse(localStorage.getItem('alpenexpress-save-v1')); return !!(s && s.gameFinished); } catch (e) { return false; } })();
+    box.innerHTML = (fertig
+      ? '✓ Fall gelöst! In <b>Teil 2 – Das Haus der dreizehn Uhren</b> warten <b>3 Bonus-Münzen</b> auf dich.'
+      : 'Neu: <b>Teil 2 – Das Haus der dreizehn Uhren</b>. Löst du zuerst diesen Fall, gibt es dort <b>3 Bonus-Münzen</b>.')
+      + '<br><a class="menu-teil-link" href="https://23domenik09.github.io/haus-der-13-uhren/">Zu Teil 2 ▸</a>';
+  }
+
   function updateMenu() {
+    teil2Hinweis();
     const has = !!AE.loadState();
     AE.$('#m-continue').hidden = !has;
     AE.$('#m-reset').hidden = !has;

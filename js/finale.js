@@ -195,9 +195,10 @@
       </div>
       <div class="solved-pts">${AE.Art.icon.star.replace('<svg', '<svg width="24" height="24" style="vertical-align:-4px"')} ${casePts} von ${max} Punkten</div>
       <p>Rang: <b>${rank}</b></p>
-      <p><i>Fortsetzung folgt … im Bernina-Express.</i></p>
+      <p><i>Fortsetzung folgt … im Haus der dreizehn Uhren.</i></p>
+      <p style="font-size:.9rem">Teil 2 wartet schon – und weil du diesen Fall gelöst hast, gibt es dort <b>3 Bonus-Münzen</b>.</p>
       <p style="font-size:.9rem">Mit deinen Punkten schaltest du im Hauptmenü Extras frei.</p>
-      <div class="modal-btns"><button class="btn btn-gold" data-v="menu">Zum Hauptmenü</button><button class="btn" data-v="stay">Im Zug bleiben</button></div></div>`;
+      <div class="modal-btns"><button class="btn btn-gold" data-v="teil2">Weiter zu Teil 2 ▸</button><button class="btn" data-v="menu">Zum Hauptmenü</button><button class="btn" data-v="stay">Im Zug bleiben</button></div></div>`;
     box.hidden = false;
     box.onclick = (e) => {
       const b = e.target.closest('[data-v]');
@@ -206,6 +207,7 @@
       box.hidden = true;
       box.onclick = null;
       AE.Audio.music('scene');
+      if (b.dataset.v === 'teil2') { location.href = 'https://23domenik09.github.io/haus-der-13-uhren/'; return; }
       if (b.dataset.v === 'menu') AE.Main.toMenu();
       else AE.Game.refresh();
     };
