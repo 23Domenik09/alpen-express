@@ -907,3 +907,92 @@ button { font-family: inherit; touch-action: manipulation; }
 /* Hinweis auf Teil 2 im Hauptmenü */
 .menu-teil { margin: 14px 0 0; padding: 8px 10px; font-size: .85rem; line-height: 1.4; border-top: 1px solid rgba(120, 80, 40, .25); }
 .menu-teil-link { display: inline-block; margin-top: 4px; font-weight: bold; color: #8a2a1e; text-decoration: none; border-bottom: 1px solid currentColor; }
+
+/* ===== Tablet (hoch und quer): Rätsel ohne Scrollen sichtbar, grössere Tasten ===== */
+.uhr-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; }
+.kp-wrap, .kp-feld { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; }
+@media (min-width: 700px) {
+  /* Bild links, Zahlentasten rechts */
+  .kp-wrap { flex-direction: row; justify-content: center; gap: 18px; }
+  .kp-wrap .pz-art { flex: 0 1 420px; min-width: 0; }
+  .kp-feld { flex: none; width: auto; }
+  .uhr-wrap, .code-wrap { flex-direction: row; justify-content: center; gap: 22px; }
+  .code-wrap .pz-art { flex: 0 1 380px; min-width: 0; }
+  .uhr-wrap .digits, .code-wrap .digits { flex: none; }
+  /* breitere Buchstabentasten und Felder */
+  .dc-keys { grid-template-columns: repeat(9, minmax(0, 58px)); max-width: 570px; }
+  .dc-keys button { height: 48px; font-size: 1.2rem; }
+  .dc-words { gap: 8px 14px; max-width: 700px; }
+  .geheim .dc-table { overflow: visible; }
+  .geheim .pb-grid th, .geheim .pb-grid td { height: 25px; padding: 0 6px; }
+  .geheim .dc-table p { margin: 4px 0 0; }
+  .dc-words:not(.wrap) .dc-cell { flex-basis: 44px; width: 44px; }
+  .dc-words.wrap .dc-cell { width: 44px; }
+  .dc-cell { min-height: 46px; padding: 0; }
+  .dc-cell b { font-size: 1.2rem; line-height: 1.1; min-height: 1.1em; }
+}
+@media (min-width: 700px) and (orientation: portrait) {
+  .pz-body { gap: 8px; }
+  .pz-text { padding: 10px 14px; line-height: 1.34; }
+  .pics:not(.single) { flex-direction: row; align-items: flex-start; }
+  .pics:not(.single) .pic { flex: 1 1 0; }
+  .pics.single .pic { max-width: min(640px, 46vh); }
+  .slide-pic { max-width: min(480px, 36vh); }
+  .blocks-pic { max-width: min(480px, 31vh); }
+  .opt-art svg { max-height: min(150px, 8.4vh); }
+  .clock-art { width: min(230px, 18vh); }
+  .lt-grid { width: min(300px, 26vh); }
+  .pz-text svg { max-height: 16vh; }
+  .dc-table .abc-strip span { padding: 0; }
+  .dc-table svg { max-height: 13vh; }
+  .geheim { display: contents; }
+  .geheim-body { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr auto auto; grid-template-areas: "text hints" "table table" "words words" "keys keys" "msg msg"; justify-items: center; align-items: start; }
+  .geheim-body .pz-text, .geheim-body .pz-side-hints { justify-self: stretch; }
+  .geheim-body .pz-text { grid-area: text; } .geheim-body .pz-side-hints { grid-area: hints; } .geheim-body .pz-msg { grid-area: msg; }
+  .geheim .dc-table { grid-area: table; max-width: none; } .geheim .dc-words { grid-area: words; align-self: center; } .geheim .dc-keys { grid-area: keys; }
+}
+@media (min-width: 700px) and (max-height: 1000px) and (orientation: portrait) {
+  .pz-text { font-size: .93rem; line-height: 1.3; }
+  .pz-body { gap: 5px; }
+  .dc-words { gap: 4px 12px; }
+  .dc-keys { gap: 4px; padding: 4px 0 8px; }
+  .dc-keys button { height: 44px; }
+  .geheim .pb-grid th, .geheim .pb-grid td { height: 23px; }
+  .dc-table:has(.abc-strip) svg { max-height: 10vh; }
+  .clock-art { width: 16vh; }
+}
+@media (orientation: landscape) and (min-width: 760px) {
+  .pics.single { justify-content: center; }
+  .pz-play .pics.single .pic { flex: 0 1 auto; max-width: min(640px, calc((100vh - 325px) * 1.19)); }
+  .slide-pic { max-width: min(480px, 58vh); }
+  .blocks-pic { max-width: min(480px, 43vh); }
+  .clock-art { width: min(230px, 27vh); }
+  .lt-grid { width: min(300px, 40vh); }
+  .dc-table svg { max-height: 20vh; }
+  .dc-table:has(.abc-strip) svg { max-height: 13vh; }
+  .dc-words { gap: 5px 14px; }
+  .dc-keys { gap: 4px; padding: 4px 0 10px; }
+  .dc-keys button { height: 44px; }
+  .nachschlag { display: contents; }
+  .nachschlag-body { grid-template-rows: auto auto auto 1fr; grid-template-areas: "words text" "words table" "keys hints" "keys msg"; justify-items: center; }
+  .nachschlag-body .pz-text, .nachschlag-body .pz-side-hints { justify-self: stretch; }
+  .nachschlag .dc-table { grid-area: table; } .nachschlag .dc-words { grid-area: words; align-self: center; } .nachschlag .dc-keys { grid-area: keys; align-self: end; }
+  .nachschlag .morse-table { grid-template-columns: repeat(4, 1fr); gap: 1px 4px; padding: 6px 8px; font-size: .92rem; }
+  .opts.cols3 .opt-art svg { max-height: min(150px, 14vh); }
+}
+@media (orientation: landscape) and (min-width: 760px) and (max-height: 720px) {
+  .pz-text { font-size: .95rem; line-height: 1.36; padding: 10px 14px; }
+  .geheim .pb-grid th, .geheim .pb-grid td { height: 22px; }
+  .geheim .dc-table p { font-size: .78rem; margin-top: 2px; }
+}
+
+/* ===== Vollbild und App ===== */
+.menu-reihe { display: flex; gap: 10px; }
+.menu-reihe .btn { flex: 1 1 0; min-width: 0; padding-left: 8px; padding-right: 8px; }
+.menu-reihe .btn-small { font-size: .82rem; line-height: 1.15; }
+@media (max-width: 420px) { .menu-reihe .btn { font-size: .95rem; padding-left: 4px; padding-right: 4px; } .menu-reihe .btn-small { font-size: .8rem; padding-left: 20px; padding-right: 20px; } }
+/* Handy: oben ist kein Platz für den Knopf, dort steht er im Hauptmenü */
+@media (max-width: 699px) { #btn-voll { display: none; } }
+/* App auf dem iPad: Uhrzeit und Akku liegen über dem Spiel, darum oben Platz lassen */
+.fin { padding-top: calc(12px + env(safe-area-inset-top, 0px)); }
+.ex { padding-top: calc(10px + env(safe-area-inset-top, 0px)); }
