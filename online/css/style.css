@@ -903,3 +903,7 @@ button { font-family: inherit; touch-action: manipulation; }
 .pz-head { padding-left: calc(10px + env(safe-area-inset-left, 0px)); padding-right: calc(10px + env(safe-area-inset-right, 0px)); }
 .pz-foot { padding-left: calc(10px + env(safe-area-inset-left, 0px)); padding-right: calc(10px + env(safe-area-inset-right, 0px)); }
 .modal-wrap { padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+
+/* Hinweis auf Teil 2 im Hauptmenü */
+.menu-teil { margin: 14px 0 0; padding: 8px 10px; font-size: .85rem; line-height: 1.4; border-top: 1px solid rgba(120, 80, 40, .25); }
+.menu-teil-link { display: inline-block; margin-top: 4px; font-weight: bold; color: #8a2a1e; text-decoration: none; border-bottom: 1px solid currentColor; }
